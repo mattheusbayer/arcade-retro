@@ -15,7 +15,13 @@ Velha contra IA · Campo Minado · Genius de Cores
 Cada jogo tem tela de início, pontuação, recorde salvo no navegador
 (localStorage), pausa, reiniciar, som via WebAudio com botão mudo e
 controles de teclado + touch. A página inicial tem busca, filtro por
-categoria e ranking local de recordes.
+categoria, campo de nome do jogador e ranking dos jogadores (top 10 por
+jogo e ranking geral, com nome, pontos e data).
+
+Por enquanto o ranking é **deste aparelho** (localStorage): compara quem
+jogou no mesmo navegador. A camada de pontuações (`RankingStore`) é única
+e isolada, pronta para trocar por um backend gratuito (ex.:
+Supabase/Firebase) e virar ranking online global entre celulares.
 
 ## Tecnologia
 Um único `index.html` com HTML, CSS e JavaScript (canvas + DOM).
