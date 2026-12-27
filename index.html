@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arcade do Bayer — Jogos Retrô Grátis no Navegador</title>
+<meta name="theme-color" content="#07031a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='8' fill='%23120833' stroke='%2300f6ff' stroke-width='3'/%3E%3Crect x='16' y='12' width='32' height='22' rx='4' fill='%2307031a' stroke='%23ff2e88' stroke-width='3'/%3E%3Cpath d='M32 17l4 9h-8z' fill='%23ffe600'/%3E%3Ccircle cx='23' cy='45' r='4' fill='%23ff2e88'/%3E%3Cpath d='M23 49v6' stroke='%23f5f2ff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='44' r='3.5' fill='%2300f6ff'/%3E%3Ccircle cx='47' cy='44' r='3.5' fill='%2339ff6a'/%3E%3Ccircle cx='42' cy='53' r='3.5' fill='%23ffe600'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arcade do Bayer">
+<meta property="og:title" content="Arcade do Bayer — Jogos Retrô Grátis no Navegador">
+<meta property="og:description" content="16 jogos retrô originais estilo arcade clássico para jogar grátis direto no navegador, no computador ou celular. Sem baixar nada.">
+<meta property="og:url" content="https://mattheusbayer.github.io/arcade-retro/">
+<meta property="og:image" content="https://mattheusbayer.github.io/arcade-retro/og.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arcade do Bayer: 16 jogos retrô originais e ranking global">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arcade do Bayer — Jogos Retrô Grátis no Navegador">
+<meta name="twitter:description" content="16 jogos retrô originais, grátis, direto no navegador — celular ou computador, sem baixar nada.">
+<meta name="twitter:image" content="https://mattheusbayer.github.io/arcade-retro/og.svg">
 <meta name="description" content="16 jogos retrô originais estilo arcade clássico para jogar grátis direto no navegador, no computador ou celular. Sem baixar nada.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -284,7 +300,7 @@ header,.grid,.toolbar,.ranking,.jogador,footer{
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
 #palco:focus-visible{outline-offset:3px}
 .sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.chip,.btn,.jogar,#salvar-nome{min-height:44px}
+.chip,.btn,.jogar,#salvar-nome{min-height:48px}
 .jogar,.chip.ativo{background:#c9185f;border-color:#c9185f} /* branco sobre rosa: contraste >= 4.5:1 */
 #busca{min-width:min(200px,100%)}
 .jogador .linha{flex-wrap:nowrap}
@@ -334,7 +350,7 @@ body.jogando #tela-jogo{display:flex;flex-direction:column;align-items:center;ga
     grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:"hud hud" "palco controles" "palco dica"}
   .hud{grid-area:hud;max-width:none}
-  .hud .btn{min-height:40px;padding:6px 10px;font-size:13px}
+  .hud .btn{min-height:48px;padding:6px 10px;font-size:13px}
   .hud .pts{font-size:14px}
   #palco{grid-area:palco;margin:0;justify-self:center;align-self:center}
   .controles{grid-area:controles;flex-direction:column;flex-wrap:wrap;align-content:center;
@@ -396,6 +412,44 @@ body.jogando #tela-jogo{display:flex;flex-direction:column;align-items:center;ga
   .hud .btn{padding:8px 10px;font-size:14px}
   .hud .pts{padding:6px 10px;font-size:15px}
 }
+</style>
+<style id="capas-svg">
+/* ===== CAPAS SVG ORIGINAIS + GRADE EXPLÍCITA (celular 2 / tablet 3 / desktop 4) ===== */
+.card{display:flex;flex-direction:column;align-items:stretch}
+.card p{flex:1}
+.card .recorde{align-self:center;margin-bottom:13px}
+.card .jogar{margin-top:auto;min-height:52px}
+.capa svg{position:relative;z-index:1;width:92%;height:92%;max-width:230px;
+ filter:drop-shadow(0 8px 10px rgba(0,0,0,.55)) drop-shadow(0 0 14px currentColor);
+ transition:transform .22s ease;animation:flutua 2.8s ease-in-out infinite}
+.card:hover .capa svg,.card:focus-visible .capa svg{transform:scale(1.06) rotate(-1deg)}
+@media (max-width:640px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 12px}
+ .card{padding:12px 11px 14px}
+ .capa{height:118px;margin-bottom:11px}
+ .card h3{font-size:16px;line-height:1.2}
+ .card p{font-size:12.5px;line-height:1.45;margin:6px 0 10px}
+ .jogar{min-height:52px;font-size:15.5px;padding:12px 8px}
+}
+@media (max-width:380px){
+ .grid{gap:10px;padding:0 10px}
+ .capa{height:104px}
+ .card h3{font-size:15px}
+}
+@media (min-width:641px) and (max-width:1023px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .capa{height:140px}
+ .card h3{font-size:17px}
+}
+@media (min-width:1024px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .capa{height:148px}
+}
+@media (min-width:1600px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .capa{height:168px}
+}
+@media (prefers-reduced-motion:reduce){.capa svg{animation:none}}
 </style>
 </head>
 <body>
@@ -843,7 +897,7 @@ function maca(ctx,cx,cy,r,pulso=0){const R=r*(1+.08*Math.sin(pulso));brilho(ctx,
   ctx.fillStyle="#39ff6a";ctx.beginPath();ctx.ellipse(cx+R*.42,cy-R*1.02,R*.42,R*.2,-.5,0,TAU);ctx.fill();
   elipse(ctx,cx-R*.36,cy-R*.3,R*.2,R*.32,"rgba(255,255,255,.65)")}
 // ---------- 1 Snake Neon ----------
-defJogo({id:"snake",nome:"Snake Neon",cat:"arcade",emoji:"🐍",cor:"#39ff6a",desc:"Coma as maçãs, cresça e não bata em você mesmo. Quanto mais come, mais rápido fica!",dica:"Setas/WASD ou deslize o dedo. Botões na tela também funcionam.",
+defJogo({id:"snake",nome:"Snake Neon",cat:"arcade",cor:"#39ff6a",desc:"Coma as maçãs, cresça e não bata em você mesmo. Quanto mais come, mais rápido fica!",dica:"Setas/WASD ou deslize o dedo. Botões na tela também funcionam.",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,480)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d"),N=20,T=24;
 let cobra=[{x:10,y:10},{x:9,y:10},{x:8,y:10}],anterior=cobra.map(s=>({...s})),dir={x:1,y:0};
@@ -938,7 +992,7 @@ const offL=loop(dt=>{ctx.save();fx.aplicarTremida(ctx,dt);
   desenha(dt);ctx.restore()});
 return()=>{offL();offT()}}});
 // ---------- 2 Pong IA ----------
-defJogo({id:"pong",nome:"Pong IA",cat:"reflexo",emoji:"🏓",cor:"#00f6ff",desc:"Rebata a bolinha e faça 7 pontos antes da IA. A cada rebatida ela acelera!",dica:"Mouse, dedo ou setas ↑ ↓ para mover sua raquete (esquerda).",
+defJogo({id:"pong",nome:"Pong IA",cat:"reflexo",cor:"#00f6ff",desc:"Rebata a bolinha e faça 7 pontos antes da IA. A cada rebatida ela acelera!",dica:"Mouse, dedo ou setas ↑ ↓ para mover sua raquete (esquerda).",
 preparar(){fundoGrade(canvasJogo(480,360).getContext("2d"),480,360)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 let py=150,iy=150,pyAnt=150,iyAnt=150,bx=240,by=180,vx=0,vy=0,meus=0,dele=0,fim=false;
@@ -1041,7 +1095,7 @@ const offL=loop(dt=>{if(fim)return;tempo+=dt;
   fx.desenharFlash(ctx,480,360,dt)});
 return()=>{offL();offT()}}});
 // ---------- 3 Tijolinhos ----------
-defJogo({id:"tijolinhos",nome:"Tijolinhos",cat:"arcade",emoji:"🧱",cor:"#ff2e88",desc:"Quebre todos os tijolos sem deixar a bola cair. Cada nível fica mais rápido!",dica:"Mouse, dedo ou setas ← → para mover a raquete.",
+defJogo({id:"tijolinhos",nome:"Tijolinhos",cat:"arcade",cor:"#ff2e88",desc:"Quebre todos os tijolos sem deixar a bola cair. Cada nível fica mais rápido!",dica:"Mouse, dedo ou setas ← → para mover a raquete.",
 preparar(){fundoGrade(canvasJogo(480,420).getContext("2d"),480,420)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 const cores=["#ff2e88","#ffe600","#39ff6a","#00f6ff","#8b5cff"];
@@ -1171,7 +1225,7 @@ const offL=loop(dt=>{if(fim)return;tempo+=dt;bannerT=Math.max(0,bannerT-dt);
     semBrilho(ctx);ctx.textAlign="left";ctx.globalAlpha=1}});
 return()=>{offL();offT()}}});
 // ---------- 4 Navinha Espacial ----------
-defJogo({id:"navinha",nome:"Navinha Espacial",cat:"arcade",emoji:"🚀",cor:"#8b5cff",desc:"Desvie e destrua os invasores. A cada onda eles vêm mais rápido — e a Nave-Mãe aparece!",dica:"Setas/mouse/dedo para mover. Espaço ou toque para atirar.",
+defJogo({id:"navinha",nome:"Navinha Espacial",cat:"arcade",cor:"#8b5cff",desc:"Desvie e destrua os invasores. A cada onda eles vêm mais rápido — e a Nave-Mãe aparece!",dica:"Setas/mouse/dedo para mover. Espaço ou toque para atirar.",
 preparar(){const ctx=canvasJogo().getContext("2d");novoEspaco(480,480).desenhar(ctx,0)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 const espaco=novoEspaco(480,480),fx=novoFX();
@@ -1425,7 +1479,7 @@ const offL=loop(dtBruto=>{let dt=dtBruto;
     semBrilho(ctx);ctx.textAlign="left";ctx.globalAlpha=1}});
 return()=>{offL();removeEventListener("keydown",kd);removeEventListener("keyup",ku)}}});
 // ---------- 5 Flappy Robô ----------
-defJogo({id:"flappy",nome:"Flappy Robô",cat:"reflexo",emoji:"🤖",cor:"#ffe600",desc:"Voe com o robozinho entre os canos sem bater. Quanto mais longe, mais rápido!",dica:"Clique, toque ou aperte espaço para voar.",
+defJogo({id:"flappy",nome:"Flappy Robô",cat:"reflexo",cor:"#ffe600",desc:"Voe com o robozinho entre os canos sem bater. Quanto mais longe, mais rápido!",dica:"Clique, toque ou aperte espaço para voar.",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,480)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 let y=240,vy=0,canos=[],acc=0,fim=false,morto=false,tempo=0,distancia=0;
@@ -1572,7 +1626,7 @@ const offL=loop(dt=>{if(fim)return;tempo+=dt;
   semBrilho(ctx);ctx.textAlign="left"});
 return()=>{offL();offT()}}});
 // ---------- 6 Blocos (queda de peças) ----------
-defJogo({id:"blocos",nome:"Blocos em Queda",cat:"logica",emoji:"🧩",cor:"#00f6ff",desc:"Encaixe as peças e complete linhas para pontuar.",dica:"Setas ← → ↓ movem, ↑ gira. Botões na tela no celular.",
+defJogo({id:"blocos",nome:"Blocos em Queda",cat:"logica",cor:"#00f6ff",desc:"Encaixe as peças e complete linhas para pontuar.",dica:"Setas ← → ↓ movem, ↑ gira. Botões na tela no celular.",
 preparar(){fundoGrade(canvasJogo(300,600).getContext("2d"),300,600)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d"),C=10,L=20,T=30;
 const PECAS=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];
@@ -1621,7 +1675,7 @@ const topo=grade.findIndex(l=>l.some(v=>v));
 if(topo>=0&&topo<6&&!fim){ctx.strokeStyle=`rgba(255,46,77,${.35+.4*Math.abs(Math.sin(tempo*5))})`;ctx.lineWidth=5;ctx.strokeRect(3,3,294,594)}});
 return()=>{offL();offT()}}});
 // ---------- 7 Asteroides ----------
-defJogo({id:"asteroides",nome:"Asteroides",cat:"arcade",emoji:"☄️",cor:"#ff8a00",desc:"Pilote a nave, atire nas pedras e sobreviva.",dica:"Setas giram e aceleram, espaço atira. Botões no celular.",
+defJogo({id:"asteroides",nome:"Asteroides",cat:"arcade",cor:"#ff8a00",desc:"Pilote a nave, atire nas pedras e sobreviva.",dica:"Setas giram e aceleram, espaço atira. Botões no celular.",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,480)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 let nave={x:240,y:240,a:-Math.PI/2,vx:0,vy:0},tiros=[],pedras=[],vidas=3,fim=false,tecla={},invuln=0,chamaTouch=0,tempo=0,planeta={x:392,y:74};const espaco=novoEspaco(480,480),fx=novoFX();
@@ -1686,7 +1740,7 @@ rr(ctx,8,8,206,30,9);ctx.fillStyle="rgba(10,4,32,.72)";ctx.fill();ctx.strokeStyl
 coracoes(ctx,30,23,Math.max(0,vidas));ctx.font="bold 14px Courier New";ctx.fillStyle="#ffd7a8";ctx.fillText("Onda "+(1+Math.floor(pontos/600))+" · Pedras "+pedras.length,104,28)});
 return()=>{offL();removeEventListener("keydown",kd);removeEventListener("keyup",ku)}}});
 // ---------- 8 Corrida Infinita ----------
-defJogo({id:"corrida",nome:"Corrida Infinita",cat:"reflexo",emoji:"🏎️",cor:"#ff2e88",desc:"Desvie do trânsito e colete moedas na estrada neon.",dica:"Setas ← →, mouse ou dedo para trocar de faixa.",
+defJogo({id:"corrida",nome:"Corrida Infinita",cat:"reflexo",cor:"#ff2e88",desc:"Desvie do trânsito e colete moedas na estrada neon.",dica:"Setas ← →, mouse ou dedo para trocar de faixa.",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,480)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d"),faixas=[110,240,370];
 let faixa=1,x=240,carros=[],moedas=[],acc=0,vel=260,dist=0,fim=false,morto=false,desloc=0,tempo=0,quaseCd=0;const fx=novoFX();
@@ -1752,7 +1806,7 @@ ctx.font="bold 15px Courier New";ctx.fillStyle="#ffd7e8";ctx.fillText("🏎 "+Ma
 let moedasBonus=0;
 return()=>{offL();offT()}}});
 // ---------- 9 Come-Pontos (labirinto) ----------
-defJogo({id:"comepontos",nome:"Come-Pontos",cat:"arcade",emoji:"🟡",cor:"#ffe600",desc:"Coma todos os pontos do labirinto e fuja dos fantasmas.",dica:"Setas/WASD, deslize o dedo ou use os botões.",
+defJogo({id:"comepontos",nome:"Come-Pontos",cat:"arcade",cor:"#ffe600",desc:"Coma todos os pontos do labirinto e fuja dos fantasmas.",dica:"Setas/WASD, deslize o dedo ou use os botões.",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),456,456)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d"),T=24;
 const MAPA=["###################","#........#........#","#.##.###.#.###.##.#","#.................#","#.##.#.#####.#.##.#","#....#...#...#....#","####.### # ###.####","####.#       #.####","####.# ##.## #.####","#......#...#......#","#.##.###.#.###.##.#","#..#...........#..#","##.#.#.#####.#.#.##","#....#...#...#....#","#.######.#.######.#","#.................#","###################"];
@@ -1817,7 +1871,7 @@ ctx.font="bold 15px Courier New";ctx.fillStyle="#fff3b0";ctx.fillText("Nível "+
 ctx.fillStyle="#a99fd6";ctx.fillText("Pontinhos restantes: "+pontosMapa.size,232,439)});
 return()=>{offL();offT()}}});
 // ---------- 10 Sapinho Atravessa ----------
-defJogo({id:"sapinho",nome:"Sapinho Atravessa",cat:"arcade",emoji:"🐸",cor:"#39ff6a",desc:"Atravesse a rua e o rio até chegar do outro lado.",dica:"Setas ou botões. No rio, fique sobre os troncos!",
+defJogo({id:"sapinho",nome:"Sapinho Atravessa",cat:"arcade",cor:"#39ff6a",desc:"Atravesse a rua e o rio até chegar do outro lado.",dica:"Setas ou botões. No rio, fique sobre os troncos!",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,480)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d"),T=40;
 let sapo={x:6,y:11},fim=false,morto=false,chegadas=0,tempo=0,pulo=0;const fx=novoFX();
@@ -1889,7 +1943,7 @@ rr(ctx,8,44,196,27,9);ctx.fillStyle="rgba(4,20,10,.72)";ctx.fill();ctx.strokeSty
 ctx.font="bold 14px Courier New";ctx.fillStyle="#baffc9";ctx.fillText("Chegadas: "+chegadas+" · Vel. x"+escala.toFixed(2).replace(".",","),16,62)});
 return()=>{offL();offT()}}});
 // ---------- 11 Tiro ao Alvo ----------
-defJogo({id:"alvo",nome:"Tiro ao Alvo",cat:"reflexo",emoji:"🎯",cor:"#ff2e88",desc:"Acerte os alvos que aparecem em 30 segundos.",dica:"Clique ou toque nos alvos. Centro vale mais!",
+defJogo({id:"alvo",nome:"Tiro ao Alvo",cat:"reflexo",cor:"#ff2e88",desc:"Acerte os alvos que aparecem em 30 segundos.",dica:"Clique ou toque nos alvos. Centro vale mais!",
 preparar(){fundoGrade(canvasJogo().getContext("2d"),480,420)},
 iniciar(){const cv=palco.querySelector("canvas"),ctx=cv.getContext("2d");
 let alvos=[],tempo=30,acc=0,fim=false,tempoTotal=0,combo=0,aneis=[];const fx=novoFX();cv.style.cursor="crosshair";
@@ -1938,7 +1992,7 @@ ctx.fillStyle=tempo<6?(Math.sin(tempoTotal*10)>0?"#ff2e88":"#ffd7e8"):"#ffe600";
 ctx.fillText("⏱ "+Math.ceil(tempo)+"s",240,65);ctx.textAlign="left"});
 return()=>offL()}});
 // ---------- 12 Desliza 2048 ----------
-defJogo({id:"desliza2048",nome:"Desliza 2048",cat:"logica",emoji:"🔢",cor:"#ffe600",desc:"Deslize e junte números iguais até chegar no 2048.",dica:"Setas, deslize o dedo ou use os botões.",
+defJogo({id:"desliza2048",nome:"Desliza 2048",cat:"logica",cor:"#ffe600",desc:"Deslize e junte números iguais até chegar no 2048.",dica:"Setas, deslize o dedo ou use os botões.",
 preparar(){palco.innerHTML='<div class="dom-jogo"><p style="color:var(--muted)">Junte os números iguais!</p></div>'},
 iniciar(){let g=Array(16).fill(0),fim=false;
 palco.innerHTML='<div class="dom-jogo" style="background:radial-gradient(420px 300px at 50% 0%,#3a2a10,#05030f 75%)">'
@@ -1970,7 +2024,7 @@ desliza(Math.abs(dx)>Math.abs(dy)?(dx>0?"d":"e"):(dy>0?"b":"c"))};
 const offT=teclas({ArrowLeft:()=>desliza("e"),ArrowRight:()=>desliza("d"),ArrowUp:()=>desliza("c"),ArrowDown:()=>desliza("b")});
 return()=>{offT();palco.onpointerdown=palco.onpointerup=null}}});
 // ---------- 13 Memória Robótica ----------
-defJogo({id:"memoria",nome:"Memória Robótica",cat:"memoria",emoji:"🧠",cor:"#00f6ff",desc:"Encontre os 8 pares de robôs e tecnologia.",dica:"Toque em duas cartas por vez. Menos tentativas, mais pontos!",
+defJogo({id:"memoria",nome:"Memória Robótica",cat:"memoria",cor:"#00f6ff",desc:"Encontre os 8 pares de robôs e tecnologia.",dica:"Toque em duas cartas por vez. Menos tentativas, mais pontos!",
 preparar(){palco.innerHTML='<div class="dom-jogo"><p style="color:var(--muted)">Encontre os pares!</p></div>'},
 iniciar(){const figuras=["🤖","🚀","🛰️","🔋","💡","🎮","🕹️","👾"];
 let cartas=[...figuras,...figuras].sort(()=>Math.random()-.5),abertas=[],achadas=new Set(),tentativas=0,travado=false,sequencia=0;
@@ -1992,7 +2046,7 @@ else{sequencia=0;travado=true;beep(240,.12,"triangle",.05);
 setTimeout(()=>{abertas=[];travado=false;desenha()},750)}}};
 desenha();return()=>{}}});
 // ---------- 14 Jogo da Velha IA ----------
-defJogo({id:"velha",nome:"Velha contra IA",cat:"logica",emoji:"❌",cor:"#39ff6a",desc:"Você é o X. Vença a IA e some pontos por vitória.",dica:"Toque numa casa vazia. Vitória = 100 pontos, empate = 30.",
+defJogo({id:"velha",nome:"Velha contra IA",cat:"logica",cor:"#39ff6a",desc:"Você é o X. Vença a IA e some pontos por vitória.",dica:"Toque numa casa vazia. Vitória = 100 pontos, empate = 30.",
 preparar(){palco.innerHTML='<div class="dom-jogo"><p style="color:var(--muted)">Você é o ❌</p></div>'},
 iniciar(){let g=Array(9).fill(""),fim=false,placar={v:0,e:0,d:0},linhaVenc=null,vezIA=false,resultado="";
 palco.innerHTML='<div class="dom-jogo"><p id="velha-turno" style="color:var(--yellow);font-weight:bold;font-size:18px"></p><div class="grade" id="gvelha" style="grid-template-columns:repeat(3,92px)"></div><p id="velha-info" style="color:var(--muted)"></p><button class="btn" id="velha-nova">Nova partida</button></div>';
@@ -2022,7 +2076,7 @@ encerra()},420)};
 $("#velha-nova").onclick=()=>{g=Array(9).fill("");fim=false;linhaVenc=null;vezIA=false;resultado="";beep(660,.07);desenha()};
 desenha();return()=>{}}});
 // ---------- 15 Campo Minado ----------
-defJogo({id:"minado",nome:"Campo Minado",cat:"logica",emoji:"💣",cor:"#ff8a00",desc:"Revele as casas seguras sem pisar numa mina.",dica:"Toque para revelar. Segure (ou botão direito) para marcar 🚩.",
+defJogo({id:"minado",nome:"Campo Minado",cat:"logica",cor:"#ff8a00",desc:"Revele as casas seguras sem pisar numa mina.",dica:"Toque para revelar. Segure (ou botão direito) para marcar 🚩.",
 preparar(){palco.innerHTML='<div class="dom-jogo"><p style="color:var(--muted)">Cuidado com as minas!</p></div>'},
 iniciar(){const N=9,MINAS=10;let minas=new Set(),abertas=new Set(),bandeiras=new Set(),fim=false,comecou=false,inicio=Date.now();
 palco.innerHTML='<div class="dom-jogo"><div style="width:440px;max-width:94%;height:10px;border-radius:99px;background:#1a0d42;border:1px solid var(--purple);overflow:hidden"><div id="mina-barra" style="height:100%;width:0%;background:linear-gradient(90deg,#ff8a00,#39ff6a);transition:width .3s"></div></div>'
@@ -2062,7 +2116,7 @@ desenha();
 const relogio=setInterval(()=>{if(!fim&&document.querySelector("#mina-info"))desenha()},1000);
 return()=>clearInterval(relogio)}});
 // ---------- 16 Genius de Cores ----------
-defJogo({id:"genius",nome:"Genius de Cores",cat:"memoria",emoji:"🎨",cor:"#8b5cff",desc:"Repita a sequência de cores e sons cada vez maior.",dica:"Observe a sequência e toque nas cores na mesma ordem.",
+defJogo({id:"genius",nome:"Genius de Cores",cat:"memoria",cor:"#8b5cff",desc:"Repita a sequência de cores e sons cada vez maior.",dica:"Observe a sequência e toque nas cores na mesma ordem.",
 preparar(){palco.innerHTML='<div class="dom-jogo"><p style="color:var(--muted)">Memorize a sequência!</p></div>'},
 iniciar(){const cores=[{n:"verde",c:"#39ff6a",f:392},{n:"vermelho",c:"#ff2e4d",f:330},{n:"amarelo",c:"#ffe600",f:494},{n:"azul",c:"#00a2ff",f:262}];
 let seq=[],pos=0,ouvindo=false,fim=false,timers=[],fimTimer=null;
@@ -2092,6 +2146,27 @@ timers.push(setTimeout(()=>acende(seq[pos],520),520));
 fimTimer=setTimeout(()=>fimDeJogo("Sequência errada! Você chegou a "+(seq.length-1)+" cores."),1250)}}});
 timers.push(setTimeout(proxima,700));
 return()=>{timers.forEach(clearTimeout);if(fimTimer)clearTimeout(fimTimer)}}});
+// Capas originais dos cards: arte SVG desenhada no tema neon (sem emoji,
+// sem marca/personagem de terceiros). Mapa id do jogo -> SVG inline.
+const CAPAS={
+snake:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><circle cx="28" cy="26" r="2.5" fill="#00f6ff" opacity=".7"/><circle cx="176" cy="22" r="2.5" fill="#ffe600" opacity=".8"/><path d="M30 108 H84 a16 16 0 0 0 0-32 H58 a16 16 0 0 1 0-32 H128" fill="none" stroke="#39ff6a" stroke-width="17" stroke-linecap="round"/><path d="M30 108 H84 a16 16 0 0 0 0-32 H58 a16 16 0 0 1 0-32 H128" fill="none" stroke="#0d7a2e" stroke-width="17" stroke-linecap="round" stroke-dasharray="3 15" opacity=".55"/><circle cx="142" cy="44" r="17" fill="#39ff6a"/><circle cx="148" cy="38" r="4" fill="#07031a"/><circle cx="149.5" cy="36.5" r="1.4" fill="#fff"/><path d="M158 46h14M172 46l7-5M172 46l7 5" stroke="#ff2e88" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="166" cy="102" r="15" fill="#ff2e88"/><path d="M166 88q2-9 10-11" stroke="#8a5a2b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M170 78q14-6 16 6-12 6-16-6z" fill="#39ff6a"/><ellipse cx="160" cy="96" rx="4" ry="7" fill="#fff" opacity=".45" transform="rotate(-20 160 96)"/></svg>`,
+pong:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M100 12v116" stroke="#8b5cff" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/><rect x="24" y="38" width="13" height="64" rx="6.5" fill="#00f6ff"/><rect x="163" y="30" width="13" height="64" rx="6.5" fill="#ff2e88"/><path d="M52 96 L84 72" stroke="#ffe600" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" opacity=".85"/><circle cx="96" cy="64" r="11" fill="#ffe600"/><ellipse cx="92" cy="59" rx="3.5" ry="5" fill="#fff" opacity=".7"/><circle cx="66" cy="20" r="4" fill="#00f6ff"/><circle cx="134" cy="20" r="4" fill="#ff2e88"/><circle cx="66" cy="120" r="4" fill="#00f6ff" opacity=".5"/><circle cx="134" cy="120" r="4" fill="#ff2e88" opacity=".5"/></svg>`,
+tijolinhos:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect x="22" y="16" width="28" height="13" rx="3" fill="#ff2e88"/><rect x="54" y="16" width="28" height="13" rx="3" fill="#ff2e88"/><rect x="86" y="16" width="28" height="13" rx="3" fill="#ff2e88"/><rect x="118" y="16" width="28" height="13" rx="3" fill="#ff2e88"/><rect x="150" y="16" width="28" height="13" rx="3" fill="#ff2e88"/><rect x="30" y="33" width="28" height="13" rx="3" fill="#ff8a00"/><rect x="62" y="33" width="28" height="13" rx="3" fill="#ff8a00"/><rect x="94" y="33" width="28" height="13" rx="3" fill="#ff8a00"/><rect x="126" y="33" width="28" height="13" rx="3" fill="#ff8a00"/><rect x="22" y="50" width="28" height="13" rx="3" fill="#ffe600"/><rect x="54" y="50" width="28" height="13" rx="3" fill="#ffe600"/><rect x="86" y="50" width="28" height="13" rx="3" fill="#ffe600"/><rect x="118" y="50" width="28" height="13" rx="3" fill="#ffe600"/><rect x="150" y="50" width="28" height="13" rx="3" fill="#ffe600"/><rect x="30" y="67" width="28" height="13" rx="3" fill="#39ff6a"/><rect x="62" y="67" width="28" height="13" rx="3" fill="#39ff6a"/><rect x="94" y="67" width="28" height="13" rx="3" fill="#39ff6a"/><rect x="126" y="67" width="28" height="13" rx="3" fill="#39ff6a"/><circle cx="118" cy="96" r="8" fill="#fff"/><path d="M104 108 L72 122" stroke="#00f6ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><rect x="58" y="118" width="64" height="12" rx="6" fill="#00f6ff"/><rect x="58" y="118" width="64" height="5" rx="2.5" fill="#bffcff"/></svg>`,
+navinha:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><circle cx="26" cy="20" r="2.5" fill="#fff"/><circle cx="172" cy="16" r="2.5" fill="#00f6ff"/><circle cx="150" cy="52" r="2" fill="#fff" opacity=".8"/><circle cx="42" cy="62" r="2" fill="#ffe600"/><g fill="#39ff6a"><path d="M34 44a14 12 0 0 1 28 0v8h-6v6h-6v-6h-4v6h-6v-6h-6z"/><path d="M40 34l-6-8M56 34l6-8" stroke="#39ff6a" stroke-width="4" stroke-linecap="round"/></g><circle cx="42" cy="44" r="3.5" fill="#07031a"/><circle cx="54" cy="44" r="3.5" fill="#07031a"/><g fill="#ff2e88"><path d="M138 44a14 12 0 0 1 28 0v8h-6v6h-6v-6h-4v6h-6v-6h-6z"/><path d="M144 34l-6-8M160 34l6-8" stroke="#ff2e88" stroke-width="4" stroke-linecap="round"/></g><circle cx="146" cy="44" r="3.5" fill="#07031a"/><circle cx="158" cy="44" r="3.5" fill="#07031a"/><path d="M100 58v-16M84 74v-12M116 74v-12" stroke="#ffe600" stroke-width="5" stroke-linecap="round"/><path d="M100 66 L118 108 L104 100 H96 L82 108 Z" fill="#00f6ff"/><path d="M82 108 L64 122 L88 120 ZM118 108 L136 122 L112 120 Z" fill="#ff2e88"/><ellipse cx="100" cy="90" rx="7" ry="11" fill="#120833"/><ellipse cx="100" cy="86" rx="3.5" ry="6" fill="#8b5cff"/><path d="M92 112q8 16 16 0q-3 14-8 18q-5-4-8-18z" fill="#ff8a00"/><path d="M96 114q4 8 8 0q-2 7-4 9q-2-2-4-9z" fill="#ffe600"/></svg>`,
+flappy:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect x="150" y="-4" width="38" height="52" fill="#17c94a"/><rect x="144" y="42" width="50" height="16" rx="4" fill="#39ff6a"/><rect x="150" y="104" width="38" height="42" fill="#17c94a"/><rect x="144" y="88" width="50" height="16" rx="4" fill="#39ff6a"/><rect x="8" y="-4" width="30" height="30" fill="#17c94a" opacity=".65"/><rect x="3" y="20" width="40" height="14" rx="4" fill="#39ff6a" opacity=".65"/><rect x="8" y="118" width="30" height="28" fill="#17c94a" opacity=".65"/><rect x="3" y="106" width="40" height="14" rx="4" fill="#39ff6a" opacity=".65"/><path d="M58 78q-22-4-28-22 20-2 30 12z" fill="#8b5cff"/><rect x="56" y="46" width="62" height="54" rx="16" fill="#e9e2ff"/><rect x="56" y="46" width="62" height="54" rx="16" fill="none" stroke="#00f6ff" stroke-width="4"/><rect x="66" y="58" width="42" height="26" rx="12" fill="#120833"/><circle cx="80" cy="71" r="5" fill="#00f6ff"/><circle cx="95" cy="71" r="5" fill="#00f6ff"/><path d="M80 92q7 6 14 0" stroke="#ff2e88" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M87 46V32" stroke="#e9e2ff" stroke-width="5" stroke-linecap="round"/><circle cx="87" cy="27" r="7" fill="#ff2e88"/><rect x="48" y="64" width="10" height="20" rx="5" fill="#ffe600"/><rect x="116" y="64" width="10" height="20" rx="5" fill="#ffe600"/><path d="M74 104q-4 12-14 16M100 104q4 12 14 16" stroke="#8b5cff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+blocos:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M64 62v34M88 62v34M112 38v58" stroke="#8b5cff" stroke-width="3" stroke-dasharray="4 7" opacity=".8"/><rect x="52" y="14" width="24" height="24" rx="4" fill="#ff2e88" stroke="#120833" stroke-width="2.5"/><rect x="56" y="18" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="76" y="14" width="24" height="24" rx="4" fill="#ff2e88" stroke="#120833" stroke-width="2.5"/><rect x="80" y="18" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="100" y="14" width="24" height="24" rx="4" fill="#ff2e88" stroke="#120833" stroke-width="2.5"/><rect x="104" y="18" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="76" y="38" width="24" height="24" rx="4" fill="#ff2e88" stroke="#120833" stroke-width="2.5"/><rect x="80" y="42" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="140" y="26" width="24" height="24" rx="4" fill="#00f6ff" stroke="#120833" stroke-width="2.5"/><rect x="144" y="30" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="140" y="50" width="24" height="24" rx="4" fill="#00f6ff" stroke="#120833" stroke-width="2.5"/><rect x="144" y="54" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="164" y="50" width="24" height="24" rx="4" fill="#00f6ff" stroke="#120833" stroke-width="2.5"/><rect x="168" y="54" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="16" y="102" width="24" height="24" rx="4" fill="#ffe600" stroke="#120833" stroke-width="2.5"/><rect x="20" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="40" y="102" width="24" height="24" rx="4" fill="#39ff6a" stroke="#120833" stroke-width="2.5"/><rect x="44" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="64" y="102" width="24" height="24" rx="4" fill="#8b5cff" stroke="#120833" stroke-width="2.5"/><rect x="68" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="112" y="102" width="24" height="24" rx="4" fill="#ff8a00" stroke="#120833" stroke-width="2.5"/><rect x="116" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="136" y="102" width="24" height="24" rx="4" fill="#00f6ff" stroke="#120833" stroke-width="2.5"/><rect x="140" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="160" y="102" width="24" height="24" rx="4" fill="#ff2e88" stroke="#120833" stroke-width="2.5"/><rect x="164" y="106" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="16" y="78" width="24" height="24" rx="4" fill="#00f6ff" stroke="#120833" stroke-width="2.5"/><rect x="20" y="82" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="136" y="78" width="24" height="24" rx="4" fill="#ffe600" stroke="#120833" stroke-width="2.5"/><rect x="140" y="82" width="16" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="160" y="78" width="24" height="24" rx="4" fill="#39ff6a" stroke="#120833" stroke-width="2.5"/><rect x="164" y="82" width="16" height="6" rx="3" fill="#fff" opacity=".35"/></svg>`,
+asteroides:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="2.5" fill="#fff"/><circle cx="178" cy="110" r="2.5" fill="#00f6ff"/><circle cx="160" cy="20" r="2" fill="#ffe600"/><path d="M30 30l18-12 20 8 6 20-14 14-24-4-10-14z" fill="#5b4a8a" stroke="#bdb2e8" stroke-width="3"/><circle cx="48" cy="34" r="6" fill="#3a2c63"/><circle cx="62" cy="48" r="4" fill="#3a2c63"/><path d="M140 78l20-8 16 14-4 22-20 8-18-12 0-16z" fill="#5b4a8a" stroke="#bdb2e8" stroke-width="3"/><circle cx="156" cy="94" r="6" fill="#3a2c63"/><circle cx="140" cy="106" r="3.5" fill="#3a2c63"/><path d="M148 22l14-6 10 10-6 14-16 2-8-10z" fill="#4a3a75" stroke="#8b5cff" stroke-width="3"/><path d="M112 58l8-6M122 50l8-6" stroke="#ffe600" stroke-width="5" stroke-linecap="round"/><path d="M62 108 L92 66 L104 104 L84 96 Z" fill="#e9e2ff" stroke="#00f6ff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="88" cy="88" r="6" fill="#ff2e88"/><path d="M66 112q-8 10-18 12 4-12 12-18z" fill="#ff8a00"/></svg>`,
+corrida:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M58 140 L88 18 H112 L142 140 Z" fill="#1a0d42" stroke="#8b5cff" stroke-width="3"/><path d="M58 140 L88 18M142 140 L112 18" stroke="#00f6ff" stroke-width="4"/><path d="M100 26v14M100 54v18M100 88v22" stroke="#ffe600" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="52" r="10" fill="#ffe600" stroke="#ff8a00" stroke-width="3"/><text x="42" y="58" text-anchor="middle" font-family="Arial Black,Arial" font-size="13" fill="#8a5a00">$</text><circle cx="162" cy="84" r="10" fill="#ffe600" stroke="#ff8a00" stroke-width="3"/><text x="162" y="90" text-anchor="middle" font-family="Arial Black,Arial" font-size="13" fill="#8a5a00">$</text><rect x="60" y="96" width="16" height="26" rx="6" fill="#07031a"/><rect x="124" y="96" width="16" height="26" rx="6" fill="#07031a"/><path d="M64 118v-18q0-8 10-10l6-14q2-6 10-6h20q8 0 10 6l6 14q10 2 10 10v18z" fill="#ff2e88"/><path d="M82 88l5-12h26l5 12z" fill="#120833"/><rect x="70" y="102" width="18" height="8" rx="4" fill="#ffe600"/><rect x="112" y="102" width="18" height="8" rx="4" fill="#ffe600"/><rect x="86" y="112" width="28" height="7" rx="3.5" fill="#00f6ff"/></svg>`,
+comepontos:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M14 18h66v34H44v36h36M120 18h66v44h-40v26h40v34H120M14 122v-20h30" fill="none" stroke="#3040ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 18h66v34H44v36h36M120 18h66v44h-40v26h40v34H120M14 122v-20h30" fill="none" stroke="#00f6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><circle cx="112" cy="70" r="4.5" fill="#ffe9a8"/><circle cx="128" cy="70" r="4.5" fill="#ffe9a8"/><circle cx="100" cy="106" r="4.5" fill="#ffe9a8"/><circle cx="100" cy="34" r="4.5" fill="#ffe9a8"/><path d="M72 70 L101 53 A34 34 0 1 0 101 87 Z" fill="#ffe600"/><circle cx="66" cy="52" r="4.5" fill="#07031a"/><path d="M146 108V74a17 17 0 0 1 34 0v34l-8.5-8-8.5 8-8.5-8z" fill="#00f6ff"/><circle cx="157" cy="76" r="5.5" fill="#fff"/><circle cx="170" cy="76" r="5.5" fill="#fff"/><circle cx="158.5" cy="77" r="2.8" fill="#120833"/><circle cx="171.5" cy="77" r="2.8" fill="#120833"/><ellipse cx="163" cy="92" rx="4" ry="5" fill="#120833" opacity=".65"/></svg>`,
+sapinho:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect x="6" y="8" width="188" height="52" rx="12" fill="#0a3a6e"/><path d="M14 26q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0M14 46q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0" fill="none" stroke="#00f6ff" stroke-width="3.5" opacity=".75"/><rect x="118" y="30" width="64" height="17" rx="8.5" fill="#8a5a2b"/><circle cx="182" cy="38.5" r="8.5" fill="#c98d4b"/><circle cx="182" cy="38.5" r="4" fill="#8a5a2b"/><rect x="6" y="82" width="188" height="50" rx="12" fill="#241259"/><path d="M14 107h26M56 107h26M98 107h26M140 107h26" stroke="#ffe600" stroke-width="6" stroke-linecap="round"/><ellipse cx="66" cy="116" rx="17" ry="8" fill="#17c94a"/><ellipse cx="110" cy="116" rx="17" ry="8" fill="#17c94a"/><ellipse cx="88" cy="92" rx="30" ry="26" fill="#39ff6a"/><ellipse cx="88" cy="102" rx="17" ry="14" fill="#d8ffd0"/><circle cx="72" cy="66" r="11" fill="#39ff6a"/><circle cx="104" cy="66" r="11" fill="#39ff6a"/><circle cx="72" cy="66" r="6" fill="#fff"/><circle cx="104" cy="66" r="6" fill="#fff"/><circle cx="73" cy="67" r="3" fill="#07031a"/><circle cx="105" cy="67" r="3" fill="#07031a"/><path d="M76 90q12 9 24 0" stroke="#0d7a2e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="64" cy="86" r="5" fill="#ff2e88" opacity=".55"/><circle cx="112" cy="86" r="5" fill="#ff2e88" opacity=".55"/></svg>`,
+alvo:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M100 6v16M100 118v16M28 70h16M156 70h16" stroke="#00f6ff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="70" r="56" fill="#f5f2ff"/><circle cx="100" cy="70" r="56" fill="none" stroke="#8b5cff" stroke-width="4"/><circle cx="100" cy="70" r="43" fill="#ff2e88"/><circle cx="100" cy="70" r="30" fill="#f5f2ff"/><circle cx="100" cy="70" r="18" fill="#00f6ff"/><circle cx="100" cy="70" r="8" fill="#ffe600"/><path d="M100 70 L158 20" stroke="#e9e2ff" stroke-width="6" stroke-linecap="round"/><path d="M158 20l-20 2 8 8zM158 20l-2 20-8-8z" fill="#39ff6a"/><circle cx="100" cy="70" r="4" fill="#07031a"/></svg>`,
+desliza2048:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect x="38" y="8" width="124" height="124" rx="16" fill="#241259" stroke="#8b5cff" stroke-width="3"/><rect x="46" y="16" width="52" height="52" rx="11" fill="#00f6ff"/><rect x="46" y="16" width="52" height="16" rx="8" fill="#fff" opacity=".28"/><text x="72" y="53" text-anchor="middle" font-family="Arial Black,Arial" font-size="26" fill="#120833">2</text><rect x="102" y="16" width="52" height="52" rx="11" fill="#39ff6a"/><rect x="102" y="16" width="52" height="16" rx="8" fill="#fff" opacity=".28"/><text x="128" y="53" text-anchor="middle" font-family="Arial Black,Arial" font-size="26" fill="#120833">4</text><rect x="46" y="72" width="52" height="52" rx="11" fill="#ff8a00"/><rect x="46" y="72" width="52" height="16" rx="8" fill="#fff" opacity=".28"/><text x="72" y="109" text-anchor="middle" font-family="Arial Black,Arial" font-size="26" fill="#fff">8</text><rect x="102" y="72" width="52" height="52" rx="11" fill="#ff2e88"/><rect x="102" y="72" width="52" height="16" rx="8" fill="#fff" opacity=".28"/><text x="128" y="109" text-anchor="middle" font-family="Arial Black,Arial" font-size="26" fill="#fff">16</text></svg>`,
+memoria:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><g transform="rotate(-9 66 70)"><rect x="34" y="24" width="64" height="92" rx="12" fill="#241259" stroke="#8b5cff" stroke-width="4"/><path d="M46 40h40M46 58h40M46 76h40M46 94h40" stroke="#00f6ff" stroke-width="4" stroke-linecap="round" opacity=".55"/><text x="66" y="82" text-anchor="middle" font-family="Arial Black,Arial" font-size="38" fill="#ffe600">?</text></g><g transform="rotate(8 134 70)"><rect x="102" y="24" width="64" height="92" rx="12" fill="#e9e2ff" stroke="#00f6ff" stroke-width="4"/><path d="M134 44V34" stroke="#8b5cff" stroke-width="5" stroke-linecap="round"/><circle cx="134" cy="29" r="6" fill="#ff2e88"/><rect x="114" y="44" width="40" height="36" rx="10" fill="#120833"/><circle cx="126" cy="60" r="4.5" fill="#00f6ff"/><circle cx="142" cy="60" r="4.5" fill="#00f6ff"/><path d="M126 72q8 6 16 0" stroke="#39ff6a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="120" y="86" width="28" height="18" rx="6" fill="#8b5cff"/><circle cx="134" cy="95" r="5" fill="#ffe600"/></g></svg>`,
+velha:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><path d="M74 16v108M126 16v108M42 52h116M42 88h116" stroke="#8b5cff" stroke-width="7" stroke-linecap="round"/><path d="M50 24l16 16M66 24L50 40" stroke="#39ff6a" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="34" r="11" fill="none" stroke="#00f6ff" stroke-width="8"/><circle cx="58" cy="70" r="11" fill="none" stroke="#00f6ff" stroke-width="8"/><path d="M92 62l16 16M108 62L92 78" stroke="#39ff6a" stroke-width="8" stroke-linecap="round"/><path d="M134 98l16 16M150 98l-16 16" stroke="#39ff6a" stroke-width="8" stroke-linecap="round"/><path d="M40 40 L160 118" stroke="#ffe600" stroke-width="6" stroke-linecap="round" opacity=".9"/></svg>`,
+minado:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect x="34" y="18" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="68" y="18" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><rect x="102" y="18" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="136" y="18" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><rect x="34" y="52" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><rect x="68" y="52" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="102" y="52" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><rect x="136" y="52" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="34" y="86" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="68" y="86" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><rect x="102" y="86" width="30" height="30" rx="6" fill="#2a1668" stroke="#8b5cff" stroke-width="2.5"/><rect x="136" y="86" width="30" height="30" rx="6" fill="#3a2480" stroke="#8b5cff" stroke-width="2.5"/><text x="49" y="41" text-anchor="middle" font-family="Arial Black,Arial" font-size="17" fill="#00f6ff">1</text><text x="83" y="75" text-anchor="middle" font-family="Arial Black,Arial" font-size="17" fill="#39ff6a">2</text><text x="151" y="109" text-anchor="middle" font-family="Arial Black,Arial" font-size="17" fill="#ff8a00">3</text><g stroke="#e9e2ff" stroke-width="5" stroke-linecap="round"><path d="M117 20v28M103 34h28M107 24l20 20M127 24l-20 20"/></g><circle cx="117" cy="34" r="12" fill="#07031a" stroke="#e9e2ff" stroke-width="3"/><ellipse cx="112" cy="29" rx="3.5" ry="5" fill="#fff" opacity=".8"/><path d="M45 104V80" stroke="#e9e2ff" stroke-width="4.5" stroke-linecap="round"/><path d="M45 80l20 7-20 8z" fill="#ff2e88"/><rect x="36" y="104" width="18" height="5" rx="2.5" fill="#e9e2ff"/></svg>`,
+genius:`<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><circle cx="100" cy="70" r="60" fill="#120833" stroke="#8b5cff" stroke-width="4"/><path d="M100 70 L100 16 A54 54 0 0 0 46 70 Z" fill="#39ff6a" stroke="#120833" stroke-width="6"/><path d="M100 70 L154 70 A54 54 0 0 0 100 16 Z" fill="#ff2e88" stroke="#120833" stroke-width="6"/><path d="M100 70 L100 124 A54 54 0 0 0 154 70 Z" fill="#00f6ff" stroke="#120833" stroke-width="6"/><path d="M100 70 L46 70 A54 54 0 0 0 100 124 Z" fill="#ffe600" stroke="#120833" stroke-width="6"/><ellipse cx="76" cy="40" rx="13" ry="7" fill="#fff" opacity=".4" transform="rotate(-35 76 40)"/><circle cx="100" cy="70" r="19" fill="#07031a" stroke="#f5f2ff" stroke-width="4"/><circle cx="100" cy="70" r="6" fill="#f5f2ff"/></svg>`
+};
+const capaSVG=id=>CAPAS[id]||"";
 // ---------- página inicial ----------
 let catAtual="todos";
 function statusRanking(){
@@ -2104,8 +2179,8 @@ let buscandoRanking=false;
 async function renderRanking(){
   const sel=$("#ranking-jogo"),eu=nomeJogador();
   if(!sel.options.length){
-    sel.innerHTML='<option value="geral">🌎 Ranking geral (todos os jogos)</option>'+
-      JOGOS.map(j=>`<option value="${j.id}">${j.emoji} ${j.nome}</option>`).join("");
+    sel.innerHTML='<option value="geral">Ranking geral (todos os jogos)</option>'+
+      JOGOS.map(j=>`<option value="${j.id}">${j.nome}</option>`).join("");
     sel.onchange=renderRanking;
   }
   const desenha=()=>{
@@ -2139,8 +2214,8 @@ function renderHome(){const termo=($("#busca").value||"").toLowerCase();
 const lista=JOGOS.filter(j=>(catAtual==="todos"||j.cat===catAtual)&&j.nome.toLowerCase().includes(termo));
 $("#grade-jogos").innerHTML=lista.length?lista.map(j=>{const lider=RankingStore.ler(j.id)[0];
 return `<article class="card" data-id="${j.id}">
-<div class="capa" style="background:radial-gradient(220px 130px at 50% -20%,${j.cor}88,transparent 70%),linear-gradient(160deg,${j.cor}44,#120833 70%);color:${j.cor}"><span>${j.emoji}</span></div>
-<h3>${j.nome}</h3><p>${j.desc}</p><div class="recorde">🏆 ${lider?`Líder: ${esc(lider.nome)} (${lider.pontos})`:`Recorde: ${recorde(j.id)}`}</div>
+<div class="capa" style="background:radial-gradient(220px 130px at 50% -20%,${j.cor}88,transparent 70%),linear-gradient(160deg,${j.cor}44,#120833 70%);color:${j.cor}">${capaSVG(j.id)}</div>
+<h3>${j.nome}</h3><p>${j.desc}</p><div class="recorde">★ ${lider?`Líder: ${esc(lider.nome)} (${lider.pontos})`:`Recorde: ${recorde(j.id)}`}</div>
 <button class="jogar">▶ JOGAR</button></article>`}).join(""):'<p style="color:var(--muted);text-align:center;grid-column:1/-1">Nenhum jogo encontrado.</p>';
 document.querySelectorAll(".card").forEach(c=>c.onclick=()=>abrirJogo(JOGOS.find(j=>j.id===c.dataset.id)));
 renderJogador();renderRanking();
