@@ -17,6 +17,12 @@ Cada jogo tem tela de início, pontuação, recorde salvo no navegador
 controles de teclado + touch. A página inicial tem busca, filtro por
 categoria e campo de nome do jogador.
 
+**Responsivo:** funciona em celular (retrato e paisagem), tablet, computador
+e TV — o palco escala sem distorcer nem cortar, os botões de toque são
+grandes, não há rolagem acidental durante o jogo e há botão de tela cheia
+(quando o navegador permite), pausa automática ao trocar de aba e atalhos
+(Esc volta, P pausa, M som, F tela cheia).
+
 A arte é **original e desenhada por código** (canvas/CSS, sem imagem de
 internet): sprites detalhados com gradientes e sombras, fundos com parallax,
 partículas e explosões, tremida de tela, flash de dano e textos de pontuação
